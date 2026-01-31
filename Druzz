@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNBAN TOOL - DRUZZ TECH</title>
+<style>
+    body{
+        margin:0;
+        font-family:Arial, Helvetica, sans-serif;
+        background:linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+        color:white;
+        text-align:center;
+    }
+    .container{
+        max-width:700px;
+        margin:auto;
+        padding:20px;
+    }
+    input, select, textarea, button{
+        width:90%;
+        padding:12px;
+        margin:10px;
+        border-radius:8px;
+        border:none;
+        font-size:16px;
+    }
+    button{
+        background:#00c853;
+        color:white;
+        cursor:pointer;
+        font-weight:bold;
+    }
+    button:hover{
+        background:#009624;
+    }
+    .hidden{
+        display:none;
+    }
+    .card{
+        background:#ffffff10;
+        padding:20px;
+        border-radius:12px;
+        margin-top:20px;
+        backdrop-filter:blur(8px);
+    }
+    a{
+        color:#00e5ff;
+        font-weight:bold;
+        text-decoration:none;
+    }
+    footer{
+        margin-top:30px;
+        font-size:14px;
+        opacity:0.8;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>UNBAN TOOL</h1>
+    <p>Created by <b>DRUZZ TECH</b></p>
+
+    <!-- ACCESS PANEL -->
+    <div id="accessPanel" class="card">
+        <h3>Code d'accès requis</h3>
+        <input type="password" id="accessCode" placeholder="Entrer le code d'accès">
+        <button onclick="checkCode()">Accéder</button>
+        <p id="error" style="color:#ff5252;"></p>
+    </div>
+
+    <!-- SUBSCRIBE LINKS -->
+    <div id="linksPanel" class="card hidden">
+        <h3>⚠️ Important</h3>
+        <p>Veuillez d'abord cliquer sur les liens ci-dessous pour vous abonner avant de continuer.</p>
+
+        <p>
+            🔗 WhatsApp Channel<br>
+            <a href="https://whatsapp.com/channel/0029Vb5gsFv47XeDtRiNiT1a" target="_blank">S'abonner</a>
+        </p>
+
+        <p>
+            🔗 Telegram<br>
+            <a href="https://t.me/druzz_tech" target="_blank">S'abonner</a>
+        </p>
+
+        <button onclick="showForm()">Continuer</button>
+    </div>
+
+    <!-- MAIN FORM -->
+    <div id="formPanel" class="card hidden">
+        <h3>Formulaire de demande de déblocage</h3>
+
+        <input type="text" id="number" placeholder="Numéro banni (avec indicatif pays)">
+
+        <select id="reason">
+            <option value="">Motif du bannissement</option>
+            <option>Envoi massif de messages</option>
+            <option>Utilisation d'application non officielle</option>
+            <option>Signalements reçus</option>
+            <option>Erreur ou incompréhension</option>
+        </select>
+
+        <textarea id="generatedText" rows="8" placeholder="Le texte d'aide apparaîtra ici..."></textarea>
+
+        <button onclick="generateText()">Générer le texte d'aide</button>
+        <button onclick="sendEmail()">Assistance</button>
+        <button onclick="contactDev()">Contacter le développeur</button>
+    </div>
+
+    <footer>
+        Outil informatif et légal — respecte les conditions des plateformes.
+    </footer>
+
+</div>
+
+<script>
+const ACCESS_CODE = "druzz_tech";
+
+function checkCode(){
+    let code = document.getElementById("accessCode").value;
+    if(code === ACCESS_CODE){
+        document.getElementById("accessPanel").classList.add("hidden");
+        document.getElementById("linksPanel").classList.remove("hidden");
+    }else{
+        document.getElementById("error").innerText = "Code incorrect !";
+    }
+}
+
+function showForm(){
+    document.getElementById("linksPanel").classList.add("hidden");
+    document.getElementById("formPanel").classList.remove("hidden");
+}
+
+function generateText(){
+    let number = document.getElementById("number").value;
+    let reason = document.getElementById("reason").value;
+
+    if(!number || !reason){
+        alert("Veuillez remplir le numéro et le motif.");
+        return;
+    }
+
+    let text = 
+`Dear WhatsApp Support Team,
+
+My WhatsApp account associated with the number ${number} has been banned.
+
+Reason possibly related to: ${reason}.
+
+I sincerely apologize if any of my actions unintentionally violated the Terms of Service. I assure you that I will strictly follow all the rules moving forward.
+
+I kindly request a review of my account and hope for the restoration of access.
+
+Thank you for your time and support.
+
+Best regards.`;
+
+    document.getElementById("generatedText").value = text;
+}
+
+function sendEmail(){
+    let body = encodeURIComponent(document.getElementById("generatedText").value);
+    window.location.href = `mailto:support@whatsapp.com?subject=Unban Request&body=${body}`;
+}
+
+function contactDev(){
+    window.open("https://wa.me/56937187965", "_blank");
+}
+</script>
+
+</body>
+</html>
